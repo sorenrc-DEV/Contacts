@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <title>Contacts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #ffe6f0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #006400;
+        }
+
+        table {
+            width: 50%;
+            margin: 0 auto 20px auto;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #006400;
+        }
+
+        th {
+            background-color: #90ee90;
+        }
+
+        td {
+            background-color: #ffcccb;
+        }
+
+        button {
+            display: block;
+            margin: 0 auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #006400;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #228b22;
+        }
+
+        #message {
+            text-align: center;
+            font-size: 18px;
+            color: #006400;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Contacts Database</h1>
+
+    <table id="contactsTable">
+        <thead>
+            <tr>
+                <th>Slot #</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+
+    <button onclick="selectContact()">Select a Contact</button>
+
+    <p id="message"></p>
+
+    <script>
+
+        const contacts = ['Arnold', 'Sly', 'Dwayne', 'Vin', 'JCVD', 'Steven'];
+
+        const tbody = document.querySelector('#contactsTable tbody');
+        for (let i = 0; i < contacts.length; i++) {
+            const row = document.createElement('tr');
+            const slotCell = document.createElement('td');
+            const nameCell = document.createElement('td');
+
+            slotCell.textContent = i;
+            nameCell.textContent = contacts[i];
+
+            row.appendChild(slotCell);
+            row.appendChild(nameCell);
+            tbody.appendChild(row);
+        }
+
+        function selectContact() {
+            let continueSearching = true;
+
+            while (continueSearching) {
+                let slot = prompt("Enter the Slot Number of the contact you want to see (0-5):");
+
+                slot = parseInt(slot);
+
+                if (!isNaN(slot) && slot >= 0 && slot < contacts.length) {
+                    document.getElementById('message').textContent = `You selected ${contacts[slot]}.`;
+                } else {
+                    alert("Slot number not found. Please try again.");
+                    continue;
+                }
+
+                continueSearching = confirm("Would you like to search for another contact?");
+            }
+        }
+    </script>
+</body>
+</html>
